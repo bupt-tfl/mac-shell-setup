@@ -27,7 +27,17 @@ if [[ -e "$HOME/.bash_profile" && ! -e "$HOME/.bash_profile.before-mac-shell-set
 fi
 cp "$SCRIPT_DIR/bash_profile" "$HOME/.bash_profile"
 
+ITERM_PREFS="$SCRIPT_DIR/iterm2/com.googlecode.iterm2.plist"
+if [[ -f "$ITERM_PREFS" ]]; then
+  if defaults export com.googlecode.iterm2 "$HOME/com.googlecode.iterm2.before-mac-shell-setup.plist" >/dev/null 2>&1; then
+    echo "Backed up existing iTerm settings to ~/com.googlecode.iterm2.before-mac-shell-setup.plist"
+  fi
+  defaults import com.googlecode.iterm2 "$ITERM_PREFS"
+  echo "Imported iTerm profiles and preferences. Restart iTerm2 to load them."
+fi
+
 echo "Done. Open a new terminal or run: source ~/.zshrc"
 echo "For Bash, run: source ~/.bash_profile"
+echo "Restart iTerm2 if it was already open."
 echo "Review the backed up shell configuration files if they were created."
 echo "Java versions, Conda environments, credentials, and GUI apps are not migrated by this script."
