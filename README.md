@@ -1,19 +1,17 @@
 # Mac shell setup
 
-Copy this folder to the new Mac, install Homebrew from https://brew.sh, then run:
+Clone this repository on the new Mac and run the setup script:
 
 ```zsh
-cd mac-shell-setup
-chmod +x install.sh
-./install.sh
+git clone https://github.com/bupt-tfl/mac-shell-setup.git && cd mac-shell-setup && ./install.sh
 ```
 
-The script installs the listed Homebrew formulae and Oh My Zsh, backs up existing
-`~/.zshrc` and `~/.bash_profile` files once, then installs portable zsh and Bash
-configurations and imports the included iTerm2 profiles and preferences. It backs
-up existing shell files and iTerm preferences first. Restart iTerm2 after running
-the script if it was already open. It does not migrate credentials, Conda
-environments, Java installations, or GUI applications.
+The script installs Homebrew if needed, then installs iTerm2, the listed Homebrew
+formulae, and Oh My Zsh. It backs up existing shell files and iTerm preferences,
+installs portable zsh and Bash configurations, and imports the included iTerm2
+profiles and preferences. Restart iTerm2 after running the script if it was
+already open. It does not migrate credentials, Conda environments, Java
+installations, or other GUI applications.
 
 ## Optional tools
 

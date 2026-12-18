@@ -1,3 +1,5 @@
+cask "iterm2"
+
 brew "fd"
 brew "fzf"
 brew "git"

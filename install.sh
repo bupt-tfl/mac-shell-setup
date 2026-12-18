@@ -4,7 +4,21 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 if ! command -v brew >/dev/null 2>&1; then
-  echo "Homebrew is required. Install it from https://brew.sh, then rerun this script."
+  echo "Homebrew not found. Installing Homebrew..."
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+
+if ! command -v brew >/dev/null 2>&1; then
+  for brew_path in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    if [[ -x "$brew_path" ]]; then
+      eval "$("$brew_path" shellenv)"
+      break
+    fi
+  done
+fi
+
+if ! command -v brew >/dev/null 2>&1; then
+  echo "Homebrew installation did not finish. Install Command Line Tools if prompted, then rerun this script."
   exit 1
 fi
 
@@ -40,4 +54,4 @@ echo "Done. Open a new terminal or run: source ~/.zshrc"
 echo "For Bash, run: source ~/.bash_profile"
 echo "Restart iTerm2 if it was already open."
 echo "Review the backed up shell configuration files if they were created."
-echo "Java versions, Conda environments, credentials, and GUI apps are not migrated by this script."
+echo "Java versions, Conda environments, credentials, and other GUI apps are not migrated by this script."
