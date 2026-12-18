@@ -25,6 +25,33 @@ fi
 echo "Installing command line tools from Brewfile..."
 brew bundle --file="$SCRIPT_DIR/Brewfile"
 
+ITERM_APP=""
+for app_path in /Applications/iTerm.app "$HOME/Applications/iTerm.app"; do
+  if [[ -d "$app_path" ]]; then
+    ITERM_APP="$app_path"
+    break
+  fi
+done
+
+if [[ -z "$ITERM_APP" ]]; then
+  echo "iTerm2 app is missing after brew bundle. Installing it explicitly..."
+  if brew list --cask --versions iterm2 >/dev/null 2>&1; then
+    brew reinstall --cask iterm2
+  else
+    brew install --cask iterm2
+  fi
+fi
+
+if [[ -d /Applications/iTerm.app ]]; then
+  ITERM_APP="/Applications/iTerm.app"
+elif [[ -d "$HOME/Applications/iTerm.app" ]]; then
+  ITERM_APP="$HOME/Applications/iTerm.app"
+else
+  echo "iTerm2 installation completed but iTerm.app was not found in Applications."
+  exit 1
+fi
+echo "Installed iTerm2 at: $ITERM_APP"
+
 if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
   echo "Installing Oh My Zsh..."
   RUNZSH=no CHSH=no KEEP_ZSHRC=yes \
